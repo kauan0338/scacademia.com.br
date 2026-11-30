@@ -306,6 +306,44 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
 .bf-art{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:var(--r);border:1px solid var(--line)}
 .bf-action{display:flex;justify-content:center;margin-top:32px}
 @media(max-width:720px){.black-friday{padding:64px 0}}
+/* ===== FAIXA DE EVENTOS ===== */
+.events{margin-top:var(--header);padding:0;background:var(--panel2);border-bottom:1px solid var(--line);display:flex;align-items:stretch;position:relative;z-index:2}
+.events + .hero{padding-top:0}
+.events-label{flex:none;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--red);color:#fff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.events-label .pulse{width:8px;height:8px;border-radius:50%;background:#fff;animation:evtPulse 1.6s ease-in-out infinite}
+@keyframes evtPulse{50%{opacity:.35;transform:scale(.7)}}
+.events-ctrl{display:flex;align-items:center;gap:6px}
+.events-tabs{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(0,0,0,.28)}
+.events-tabs button,.events-pause{border:0;border-radius:999px;background:transparent;color:#fff;cursor:pointer;min-height:28px}
+.events-tabs button{padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.events-tabs button[aria-pressed="true"]{background:#fff;color:#111}
+.events-pause{width:28px;height:28px;display:grid;place-items:center;background:rgba(0,0,0,.28)}
+.events-pause svg{width:12px;height:12px;fill:currentColor}
+.events-pause .ic-play{display:none}
+.events-pause[aria-pressed="true"] .ic-play{display:block}
+.events-pause[aria-pressed="true"] .ic-pause{display:none}
+.events-track{flex:1;min-width:0;overflow:hidden;position:relative;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.events-rail{display:flex;width:max-content;animation:evtScroll var(--evt-dur,40s) linear infinite}
+.events-track:hover .events-rail,.events-track:focus-within .events-rail,.events.paused .events-rail{animation-play-state:paused}
+@keyframes evtScroll{to{transform:translateX(-50%)}}
+.events-group{display:flex;flex:none}
+.evt{display:flex;align-items:center;gap:10px;padding:14px 0;white-space:nowrap;font-size:14px}
+.evt::after{content:"";width:6px;height:6px;background:var(--red);transform:rotate(45deg);margin:0 26px 0 16px}
+.evt-date{background:rgba(237,17,24,.16);border:1px solid rgba(237,17,24,.5);border-radius:6px;padding:3px 9px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.evt-title{font-weight:800}
+.evt-where{color:var(--muted);display:inline-flex;align-items:center;gap:5px;font-size:13px}
+.evt-where svg{width:13px;height:13px;flex:none}
+.evt-unit{border:1px solid #3a3b40;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.events-empty{padding:14px 20px;color:var(--muted);font-size:14px}
+@media(max-width:720px){
+  .events{flex-direction:column}
+  .events-label{padding:10px 16px;justify-content:space-between}
+  .evt{padding:12px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  .events-track{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .events-group[aria-hidden="true"]{display:none}
+}
 </style>
 </head>
 <body>
@@ -343,6 +381,21 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
 </div>
 
 <main>
+<section class="events" id="events" aria-label="Próximos eventos">
+  <div class="events-label"><span><span class="pulse"></span>&nbsp; Eventos</span>
+    <div class="events-ctrl">
+      <div class="events-tabs" role="group" aria-label="Período">
+        <button type="button" data-range="30" aria-pressed="true">Mês</button>
+        <button type="button" data-range="7" aria-pressed="false">Semana</button>
+      </div>
+      <button type="button" class="events-pause" id="eventsPause" aria-pressed="false" aria-label="Pausar rolagem dos eventos">
+        <svg class="ic-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>
+        <svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="events-track" id="eventsTrack" role="region" aria-live="off" tabindex="0"></div>
+</section>
 <section class="hero" id="inicio" style="padding-bottom:0">
   <div class="container"><div class="hero-content">
     <div class="status" id="status"><i></i><span>Confira nosso horário de funcionamento</span></div>
@@ -592,6 +645,80 @@ document.getElementById("leadForm").addEventListener("submit",e=>{
   const msg = `Olá! Meu nome é ${nome}. Gostaria de agendar uma aula experimental na unidade ${f.unidade.value}. Interesse: ${f.interesse.value}.`;
   window.open(waLink(msg),"_blank","noopener");
 });
+
+/* ============================================================
+   FAIXA DE EVENTOS — EXEMPLOS DE TESTE, troque pelos eventos reais.
+   date: AAAA-MM-DD | time: ex. "09h" | title: nome do evento
+   unit: Rocha, Colubandê ou Arsenal | where: local dentro/perto da unidade
+   Eventos passados somem sozinhos; "Mês" = próximos 30 dias, "Semana" = próximos 7.
+   ============================================================ */
+const EVENTS = [
+  {date:"2026-12-05", time:"09h",   title:"Aulão de Dança",             unit:"Rocha",     where:"Salão de aulas coletivas"},
+  {date:"2026-12-06", time:"08h30", title:"Aulão de Jump",              unit:"Arsenal",   where:"Salão de aulas coletivas"},
+  {date:"2026-12-11", time:"19h",   title:"Graduação de Jiu-jitsu",     unit:"Colubandê", where:"Tatame"},
+  {date:"2026-12-12", time:"10h",   title:"Treino funcional ao ar livre", unit:"Rocha",   where:"Área externa da unidade"},
+  {date:"2026-12-19", time:"09h",   title:"Aula aberta de Muay Thai",   unit:"Colubandê", where:"Tatame"},
+  {date:"2026-12-20", time:"08h",   title:"Aulão de Ritbox",            unit:"Arsenal",   where:"Salão de aulas coletivas"}
+];
+(function(){
+  const bar = document.getElementById("events"); if(!bar) return;
+  const track = document.getElementById("eventsTrack");
+  const tabs = bar.querySelectorAll("[data-range]");
+  const pauseBtn = document.getElementById("eventsPause");
+  const DAY = 864e5, WD = ["dom","seg","ter","qua","qui","sex","sáb"];
+  const PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+  const toUTC = s => Date.parse(s + "T00:00:00Z");
+  const todayBR = () => new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  const label = s => `${WD[new Date(toUTC(s)).getUTCDay()]} ${s.slice(8,10)}/${s.slice(5,7)}`;
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if(cls) n.className = cls; if(txt) n.textContent = txt; return n; };
+
+  function list(range){
+    const t = toUTC(todayBR());
+    return EVENTS.filter(e => { const x = toUTC(e.date); return x >= t && x < t + range*DAY; })
+                 .sort((a,b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+  }
+  function item(e, hidden){
+    const n = el("div","evt"); if(hidden) n.setAttribute("aria-hidden","true");
+    const w = el("span","evt-where"); w.insertAdjacentHTML("afterbegin", PIN); w.append(e.where);
+    n.append(el("span","evt-date",`${label(e.date)} · ${e.time}`), el("span","evt-title",e.title), w, el("span","evt-unit","Unidade " + e.unit));
+    return n;
+  }
+  function group(items, reps, hidden){
+    const g = el("div","events-group"); if(hidden) g.setAttribute("aria-hidden","true");
+    for(let r=0;r<reps;r++) items.forEach(e => g.append(item(e, hidden || r>0)));
+    return g;
+  }
+  let range = 30;
+  function render(){
+    const items = list(range);
+    track.replaceChildren();
+    if(!items.length){
+      track.append(el("p","events-empty", range===7 ? "Nenhum evento nos próximos 7 dias — veja o mês." : "Nenhum evento programado."));
+      return;
+    }
+    const probe = group(items,1,false), rail = el("div","events-rail");
+    rail.append(probe); track.append(rail);
+    const w = probe.getBoundingClientRect().width || 1;
+    const reps = Math.max(1, Math.ceil(track.clientWidth / w));
+    const main = group(items, reps, false);
+    rail.replaceChildren(main, group(items, reps, true));
+    rail.style.setProperty("--evt-dur", Math.max(15, (w*reps)/55) + "s");
+  }
+  if(!list(30).length){ bar.remove(); return; }   // sem eventos: a faixa some
+  tabs.forEach(b => b.addEventListener("click", () => {
+    range = +b.dataset.range;
+    tabs.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  pauseBtn.addEventListener("click", () => {
+    const p = pauseBtn.getAttribute("aria-pressed") !== "true";
+    pauseBtn.setAttribute("aria-pressed", String(p));
+    pauseBtn.setAttribute("aria-label", p ? "Retomar rolagem dos eventos" : "Pausar rolagem dos eventos");
+    bar.classList.toggle("paused", p);
+  });
+  let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 200); });
+  render();
+})();
 </script>
 </body>
 </html>
