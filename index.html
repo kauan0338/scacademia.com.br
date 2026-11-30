@@ -327,7 +327,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
 .events-track:hover .events-rail,.events-track:focus-within .events-rail,.events.paused .events-rail{animation-play-state:paused}
 @keyframes evtScroll{to{transform:translateX(-50%)}}
 .events-group{display:flex;flex:none}
-.evt{display:flex;align-items:center;gap:14px;padding:34px 0;white-space:nowrap;font-size:20px}
+.evt{display:flex;align-items:center;gap:14px;padding:20px 0;white-space:nowrap;font-size:20px}
+.evt-img{flex:none;width:68px;height:68px;border-radius:10px;background:#1a1b1e center/cover no-repeat;border:1px solid rgba(255,255,255,.14);margin-right:4px}
 .evt::after{content:"";width:9px;height:9px;background:var(--red);transform:rotate(45deg);margin:0 36px 0 22px}
 .evt-date{background:rgba(237,17,24,.16);border:1px solid rgba(237,17,24,.5);border-radius:8px;padding:6px 14px;font-size:16px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .evt-title{font-weight:800}
@@ -338,7 +339,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
 @media(max-width:720px){
   .events{flex-direction:column}
   .events-label{padding:14px 20px;justify-content:space-between;font-size:15px}
-  .evt{padding:26px 0;font-size:18px}
+  .evt{padding:18px 0;font-size:18px}
+  .evt-img{width:56px;height:56px}
 }
 @media(prefers-reduced-motion:reduce){
   .events-track{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
@@ -646,15 +648,17 @@ document.getElementById("leadForm").addEventListener("submit",e=>{
    FAIXA DE EVENTOS — EXEMPLOS DE TESTE, troque pelos eventos reais.
    date: AAAA-MM-DD | time: ex. "09h" | title: nome do evento
    unit: Rocha, Colubandê ou Arsenal | where: local dentro/perto da unidade
+   img: foto do evento — "u1" (Rocha), "u2" (Colubandê), "u3" (Arsenal), "jiu" (jiu-jitsu)
+        ou o caminho de uma imagem sua, ex.: "img/aulao-danca.jpg" (cartaz/foto quadrada fica melhor)
    Eventos passados somem sozinhos; aparecem os dos próximos 30 dias.
    ============================================================ */
 const EVENTS = [
-  {date:"2026-12-05", time:"09h",   title:"Aulão de Dança",             unit:"Rocha",     where:"Salão de aulas coletivas"},
-  {date:"2026-12-06", time:"08h30", title:"Aulão de Jump",              unit:"Arsenal",   where:"Salão de aulas coletivas"},
-  {date:"2026-12-11", time:"19h",   title:"Graduação de Jiu-jitsu",     unit:"Colubandê", where:"Tatame"},
-  {date:"2026-12-12", time:"10h",   title:"Treino funcional ao ar livre", unit:"Rocha",   where:"Área externa da unidade"},
-  {date:"2026-12-19", time:"09h",   title:"Aula aberta de Muay Thai",   unit:"Colubandê", where:"Tatame"},
-  {date:"2026-12-20", time:"08h",   title:"Aulão de Ritbox",            unit:"Arsenal",   where:"Salão de aulas coletivas"}
+  {date:"2026-12-05", time:"09h",   title:"Aulão de Dança",             unit:"Rocha",     img:"u1",  where:"Salão de aulas coletivas"},
+  {date:"2026-12-06", time:"08h30", title:"Aulão de Jump",              unit:"Arsenal",   img:"u3",  where:"Salão de aulas coletivas"},
+  {date:"2026-12-11", time:"19h",   title:"Graduação de Jiu-jitsu",     unit:"Colubandê", img:"jiu", where:"Tatame"},
+  {date:"2026-12-12", time:"10h",   title:"Treino funcional ao ar livre", unit:"Rocha",   img:"u1",  where:"Área externa da unidade"},
+  {date:"2026-12-19", time:"09h",   title:"Aula aberta de Muay Thai",   unit:"Colubandê", img:"jiu", where:"Tatame"},
+  {date:"2026-12-20", time:"08h",   title:"Aulão de Ritbox",            unit:"Arsenal",   img:"u3",  where:"Salão de aulas coletivas"}
 ];
 (function(){
   const bar = document.getElementById("events"); if(!bar) return;
@@ -675,7 +679,9 @@ const EVENTS = [
   function item(e, hidden){
     const n = el("div","evt"); if(hidden) n.setAttribute("aria-hidden","true");
     const w = el("span","evt-where"); w.insertAdjacentHTML("afterbegin", PIN); w.append(e.where);
-    n.append(el("span","evt-date",`${label(e.date)} · ${e.time}`), el("span","evt-title",e.title), w, el("span","evt-unit","Unidade " + e.unit));
+    const im = el("span","evt-img"); im.setAttribute("aria-hidden","true");
+    if(e.img) im.style.backgroundImage = /^(u[123]|jiu|about|hero)$/.test(e.img) ? `var(--img-${e.img})` : `url(${JSON.stringify(e.img)})`;
+    n.append(im, el("span","evt-date",`${label(e.date)} · ${e.time}`), el("span","evt-title",e.title), w, el("span","evt-unit","Unidade " + e.unit));
     return n;
   }
   function group(items, reps, hidden){
