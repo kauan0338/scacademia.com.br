@@ -163,6 +163,9 @@ section{padding:100px 0}
 .unit p{color:var(--muted);font-size:13px;margin-bottom:12px;line-height:1.5}
 .unit ul{list-style:none;font-size:12px;color:#ccc;margin-bottom:20px;display:grid;gap:8px}
 .unit ul li::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ed1118' d='M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z'/%3E%3C/svg%3E") center/contain no-repeat}
+.sched{border-top:1px solid var(--line);margin-bottom:20px;font-size:13px}
+.sched div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sched dt{color:var(--muted)}.sched dd{font-weight:700}
 .unit .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:auto}
 .unit .row .btn{flex:1;padding-inline:14px}
 
@@ -190,6 +193,7 @@ section{padding:100px 0}
 .wellhub p{color:var(--muted);font-size:13px}
 
 /* Horários */
+.hours-name{font-size:18px;margin:0 0 10px}.hours-card+.hours-name{margin-top:24px}
 .hours{background:linear-gradient(90deg,#08090a 0%,#0b0c0e 55%,#111214 100%)}
 .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .hours-card{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--panel);border-radius:var(--r);overflow:hidden}
@@ -363,7 +367,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
   <div class="stats"><div class="container">
     <div class="stat"><b data-count="3">3</b><small>Unidades</small></div>
     <div class="stat"><b data-count="11">11</b><small>Modalidades</small></div>
-    <div class="stat"><b>7 dias</b><small>Aberto na semana</small></div>
+    <div class="stat"><b>7 dias</b><small>No Rocha e Arsenal</small></div>
   </div></div>
 </section>
 
@@ -416,7 +420,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
       <div class="feature"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></span><div><b>Ambiente para diferentes objetivos</b><p>Treinos e aulas para diferentes perfis</p></div></div>
       <div class="feature"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></span><div><b>Equipe e modalidades</b><p>Opções para movimentar e desenvolver seu corpo.</p></div></div>
       <div class="feature"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></span><div><b>Três unidades</b><p>Rocha, Colubandê e Arsenal</p></div></div>
-      <div class="feature"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></span><div><b>Horário amplo</b><p>Segunda a sexta das 06h às 22h</p></div></div>
+      <div class="feature"><span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></span><div><b>Horário amplo</b><p>A partir das 06h de segunda a sexta</p></div></div>
     </div>
   </div>
   <div class="photo reveal d1" style="background-image:var(--img-about);background-position:center 40%" role="img" aria-label="Ambiente da SC Academia"><div class="badge"><b>3</b>unidades para você</div></div>
@@ -440,12 +444,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
   <div class="units">
     <article class="unit reveal"><div class="unit-wrap"><div class="unit-img" style="background-image:var(--img-u1);background-position:center 45%" role="img" aria-label="Interior da unidade Rocha"></div></div><div class="unit-body"><div class="kicker">01</div><h3>Rocha</h3><p><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Av. Humberto de Alencar Castelo Branco, 3232 - Rocha, São Gonçalo - RJ, 24421-004</p>
       <ul><li>Musculação e aulas coletivas</li><li>Consulte modalidades da unidade</li></ul>
+      <dl class="sched"><div><dt>Segunda a sexta</dt><dd>06h às 23h</dd></div><div><dt>Sábado</dt><dd>08h às 16h</dd></div><div><dt>Domingo</dt><dd>08h às 14h</dd></div></dl>
       <div class="row"><a class="btn outline" href="https://www.google.com/maps/search/?api=1&query=SC%20Academia%20Av.%20Humberto%20de%20Alencar%20Castelo%20Branco%2C%203232%20-%20Rocha%2C%20S%C3%A3o%20Gon%C3%A7alo%20-%20RJ%2C%2024421-004" target="_blank" rel="noopener">Como chegar</a><a class="btn wa" data-wa data-unit="Rocha" href="#" target="_blank" rel="noopener">WhatsApp</a></div></div></article>
     <article class="unit reveal d1"><div class="unit-wrap"><div class="unit-img" style="background-image:var(--img-u2);background-position:center 30%" role="img" aria-label="Unidade Colubandê"></div></div><div class="unit-body"><div class="kicker">02</div><h3>Colubandê</h3><p><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> R. Expedicionário Ari Rauen, s/n - 111 - Colubandê, São Gonçalo - RJ, 24744-155</p>
       <ul><li>Musculação e aulas coletivas</li><li>Consulte modalidades da unidade</li></ul>
+      <dl class="sched"><div><dt>Segunda a sexta</dt><dd>06h às 22h</dd></div><div><dt>Sábado</dt><dd>08h às 14h</dd></div><div><dt>Domingo</dt><dd>Fechado</dd></div></dl>
       <div class="row"><a class="btn outline" href="https://www.google.com/maps/search/?api=1&query=SC%20Academia%20R.%20Expedicion%C3%A1rio%20Ari%20Rauen%2C%20s/n%20-%20111%20-%20Coluband%C3%AA%2C%20S%C3%A3o%20Gon%C3%A7alo%20-%20RJ%2C%2024744-155" target="_blank" rel="noopener">Como chegar</a><a class="btn wa" data-wa data-unit="Colubandê" href="#" target="_blank" rel="noopener">WhatsApp</a></div></div></article>
     <article class="unit reveal d2"><div class="unit-wrap"><div class="unit-img" style="background-image:var(--img-u3);background-position:center 80%" role="img" aria-label="Unidade Arsenal"></div></div><div class="unit-body"><div class="kicker">03</div><h3>Arsenal</h3><p><svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> Av. Dr. Eugênio Borges, 853 - Arsenal, São Gonçalo - RJ, 24751-000</p>
       <ul><li>Musculação e aulas coletivas</li><li><a href="https://www.instagram.com/redescacademia" target="_blank" rel="noopener" style="text-decoration:underline">Siga @redescacademia</a></li></ul>
+      <dl class="sched"><div><dt>Segunda a sexta</dt><dd>06h às 23h</dd></div><div><dt>Sábado</dt><dd>08h às 16h</dd></div><div><dt>Domingo</dt><dd>08h às 14h</dd></div></dl>
       <div class="row"><a class="btn outline" href="https://www.google.com/maps/search/?api=1&query=SC%20Academia%20Av.%20Dr.%20Eug%C3%AAnio%20Borges%2C%20853%20-%20Arsenal%2C%20S%C3%A3o%20Gon%C3%A7alo%20-%20RJ%2C%2024751-000" target="_blank" rel="noopener">Como chegar</a><a class="btn wa" data-wa data-unit="Arsenal" href="#" target="_blank" rel="noopener">WhatsApp</a></div></div></article>
   </div>
 </div>
@@ -474,10 +481,19 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
 <section class="hours dark-section" id="horarios">
 <div class="container hours-grid">
   <div class="reveal"><div class="kicker">Organize seu treino</div><h2 class="section-title">Horários de <span>funcionamento</span></h2><p class="copy">Escolha o melhor horário para encaixar seu treino na rotina.</p></div>
-  <div class="hours-card reveal d1" id="hoursCard">
-    <div class="hour" data-days="1,2,3,4,5"><small>Segunda a sexta</small><b>06h às 22h</b></div>
-    <div class="hour" data-days="6"><small>Sábados</small><b>08h às 16h</b></div>
-    <div class="hour" data-days="0"><small>Domingos</small><b>08h às 14h</b></div>
+  <div class="reveal d1" id="hoursCard">
+    <h3 class="hours-name">Rocha e Arsenal</h3>
+    <div class="hours-card">
+      <div class="hour" data-days="1,2,3,4,5"><small>Segunda a sexta</small><b>06h às 23h</b></div>
+      <div class="hour" data-days="6"><small>Sábados</small><b>08h às 16h</b></div>
+      <div class="hour" data-days="0"><small>Domingos</small><b>08h às 14h</b></div>
+    </div>
+    <h3 class="hours-name">Colubandê</h3>
+    <div class="hours-card">
+      <div class="hour" data-days="1,2,3,4,5"><small>Segunda a sexta</small><b>06h às 22h</b></div>
+      <div class="hour" data-days="6"><small>Sábados</small><b>08h às 14h</b></div>
+      <div class="hour" data-days="0"><small>Domingos</small><b>Fechado</b></div>
+    </div>
   </div>
 </div>
 </section>
@@ -489,7 +505,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
     <details><summary>Posso fazer uma aula experimental?</summary><p>Fale com a equipe pelo WhatsApp ou pelo formulário abaixo para combinar sua aula experimental e conhecer a unidade.</p></details>
     <details><summary>A SC Academia aceita Wellhub?</summary><p>Sim, somos parceiros do Wellhub. Consulte a disponibilidade e as condições com a equipe da unidade.</p></details>
     <details><summary>Quais modalidades vocês oferecem?</summary><p>Musculação, Circuito, Step, Jump, Dança, Muay Thai, Ritbox, Jiu-jitsu, Aikido, Pilates e Abs e Alongamento. As turmas e horários podem variar por unidade.</p></details>
-    <details><summary>Quais são os horários de funcionamento?</summary><p>De segunda a sexta, das 06h às 22h; aos sábados, das 08h às 16h; e aos domingos, das 08h às 14h.</p></details>
+    <details><summary>Quais são os horários de funcionamento?</summary><p>Rocha e Arsenal: segunda a sexta, das 06h às 23h; sábados, das 08h às 16h; domingos, das 08h às 14h. Colubandê: segunda a sexta, das 06h às 22h; sábados, das 08h às 14h; não abre aos domingos.</p></details>
     <details><summary>Em qual unidade posso treinar?</summary><p>Temos três unidades em São Gonçalo (RJ): Rocha, Colubandê e Arsenal. Veja os endereços na seção Unidades e escolha a que fica mais perto da sua casa ou trabalho.</p></details>
     <details><summary>Nunca treinei. Posso começar?</summary><p>Sim. Temos opções para diferentes perfis e objetivos. Converse com a equipe para começar do jeito certo.</p></details>
   </div>
@@ -584,14 +600,16 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 
 /* Aberto agora (horário de Brasília) */
 (function(){
-  const sched = {1:[6,22],2:[6,22],3:[6,22],4:[6,22],5:[6,22],6:[8,16],0:[8,14]};
+  const full = {1:[6,23],2:[6,23],3:[6,23],4:[6,23],5:[6,23],6:[8,16],0:[8,14]};
+  const colu = {1:[6,22],2:[6,22],3:[6,22],4:[6,22],5:[6,22],6:[8,14]};
+  const units = {Rocha:full, "Colubandê":colu, Arsenal:full};
   const parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
   const get = t=>parts.find(p=>p.type===t).value;
   const day = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[get("weekday")];
   const h = (+get("hour"))%24 + (+get("minute"))/60;
-  const [o,c] = sched[day];
+  const open = Object.keys(units).filter(n=>{const d = units[n][day]; return d && h>=d[0] && h<d[1];});
   const el = document.getElementById("status"), txt = el.querySelector("span");
-  if(h>=o && h<c){ el.classList.add("open"); txt.textContent = `Aberto agora • fecha às ${c}h`; }
+  if(open.length){ el.classList.add("open"); txt.textContent = open.length===3 ? "Unidades abertas agora" : `Aberto agora: ${open.join(" e ")}`; }
   else { el.classList.add("closed"); txt.textContent = "Fechado agora • confira os horários"; }
   document.querySelectorAll(".hour").forEach(el=>{
     if(el.dataset.days.split(",").includes(String(day))) el.classList.add("today");
