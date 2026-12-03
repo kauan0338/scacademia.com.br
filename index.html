@@ -85,7 +85,7 @@ nav.main a:hover::after,nav.main a.active::after{width:100%}
 .status.closed i{background:var(--red)}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
 .stats{position:absolute;left:0;right:0;bottom:0;background:rgba(5,5,6,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.1)}
-.stats .container{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats .container{display:grid;grid-template-columns:repeat(3,1fr)}
 .stat{padding:20px 12px;text-align:center;border-right:1px solid rgba(255,255,255,.08)}
 .stat:last-child{border-right:0}
 .stat b{display:block;font-size:clamp(22px,3.4vw,34px);color:var(--red2);line-height:1}
@@ -281,9 +281,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
   .hero{min-height:auto}
   .hero-content{padding:56px 0 192px}
   .actions .btn{width:100%}
-  .stats .container{grid-template-columns:repeat(2,1fr)}
-  .stat{padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
-  .stat:nth-child(2){border-right:0}.stat:nth-child(n+3){border-bottom:0}
+  .stat{padding:12px 8px}
   .mods{gap:12px}.mod{flex-basis:calc((100% - 12px)/2);transition:border-color .2s var(--ease)}
   .mod{padding:20px 16px;transition:border-color .2s var(--ease)}.mod .ico{width:36px;height:36px;transition:color .2s var(--ease)}.mod p{font-size:12px;transition:color .2s var(--ease)}
   .features{grid-template-columns:1fr}
@@ -365,7 +363,6 @@ footer{border-top:1px solid var(--line);padding:44px 0 24px;background:#030304}
   <div class="stats"><div class="container">
     <div class="stat"><b data-count="3">3</b><small>Unidades</small></div>
     <div class="stat"><b data-count="11">11</b><small>Modalidades</small></div>
-    <div class="stat"><b>06h–22h</b><small>Seg a sex</small></div>
     <div class="stat"><b>7 dias</b><small>Aberto na semana</small></div>
   </div></div>
 </section>
